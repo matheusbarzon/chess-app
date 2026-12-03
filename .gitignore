@@ -1,0 +1,12 @@
+node_modules/
+dist/
+
+# gerados por `npm run engine`
+public/engine.wasm
+public/wasm_exec.js
+
+*.log
+.env*
+.DS_Store
+.vscode/
+.idea/

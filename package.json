@@ -1,0 +1,17 @@
+{
+  "name": "chess-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "engine": "cd engine && GOOS=js GOARCH=wasm go build -trimpath -ldflags='-s -w' -o ../public/engine.wasm . && W=\"$(go env GOROOT)\" && cp \"$W/lib/wasm/wasm_exec.js\" ../public/ 2>/dev/null || cp \"$W/misc/wasm/wasm_exec.js\" ../public/",
+    "dev": "vite --host",
+    "build": "npm run engine && tsc --noEmit && vite build && cp THIRD_PARTY_LICENSES.md dist/licenses.txt",
+    "preview": "vite preview --host",
+    "test:engine": "cd engine && go test -short ./..."
+  },
+  "devDependencies": {
+    "typescript": "~5.9",
+    "vite": "^8.4.0"
+  }
+}
